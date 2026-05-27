@@ -2039,6 +2039,13 @@ func schema_openstack_resource_controller_v2_api_v1alpha1_EndpointFilter(ref com
 							Format:      "",
 						},
 					},
+					"region": {
+						SchemaProps: spec.SchemaProps{
+							Description: "region is the ID of the region of the existing endpoint.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
 				},
 			},
 		},
@@ -2160,6 +2167,13 @@ func schema_openstack_resource_controller_v2_api_v1alpha1_EndpointResourceSpec(r
 							Format:      "",
 						},
 					},
+					"region": {
+						SchemaProps: spec.SchemaProps{
+							Description: "region is the ID of the region this endpoint belongs to.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
 					"serviceRef": {
 						SchemaProps: spec.SchemaProps{
 							Description: "serviceRef is a reference to the ORC Service which this resource is associated with.",
@@ -2205,6 +2219,13 @@ func schema_openstack_resource_controller_v2_api_v1alpha1_EndpointResourceStatus
 					"url": {
 						SchemaProps: spec.SchemaProps{
 							Description: "url is the endpoint URL.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"region": {
+						SchemaProps: spec.SchemaProps{
+							Description: "region is the ID of the region the endpoint belongs to.",
 							Type:        []string{"string"},
 							Format:      "",
 						},

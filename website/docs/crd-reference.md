@@ -714,6 +714,7 @@ _Appears in:_
 | `interface` _string_ | interface of the existing endpoint. |  | Enum: [admin internal public] <br />Optional: \{\} <br /> |
 | `serviceRef` _[KubernetesNameRef](#kubernetesnameref)_ | serviceRef is a reference to the ORC Service which this resource is associated with. |  | MaxLength: 253 <br />MinLength: 1 <br />Optional: \{\} <br /> |
 | `url` _string_ | url is the URL of the existing endpoint. |  | MaxLength: 1024 <br />Optional: \{\} <br /> |
+| `region` _string_ | region is the ID of the region of the existing endpoint. |  | MaxLength: 255 <br />MinLength: 1 <br />Optional: \{\} <br /> |
 
 
 #### EndpointImport
@@ -753,6 +754,7 @@ _Appears in:_
 | `enabled` _boolean_ | enabled indicates whether the endpoint is enabled or not. |  | Optional: \{\} <br /> |
 | `interface` _string_ | interface indicates the visibility of the endpoint. |  | Enum: [admin internal public] <br />Required: \{\} <br /> |
 | `url` _string_ | url is the endpoint URL. |  | MaxLength: 1024 <br />Required: \{\} <br /> |
+| `region` _string_ | region is the ID of the region this endpoint belongs to. |  | MaxLength: 255 <br />MinLength: 1 <br />Optional: \{\} <br /> |
 | `serviceRef` _[KubernetesNameRef](#kubernetesnameref)_ | serviceRef is a reference to the ORC Service which this resource is associated with. |  | MaxLength: 253 <br />MinLength: 1 <br />Required: \{\} <br /> |
 
 
@@ -773,6 +775,7 @@ _Appears in:_
 | `enabled` _boolean_ | enabled indicates whether the endpoint is enabled or not. |  | Optional: \{\} <br /> |
 | `interface` _string_ | interface indicates the visibility of the endpoint. |  | MaxLength: 128 <br />Optional: \{\} <br /> |
 | `url` _string_ | url is the endpoint URL. |  | MaxLength: 1024 <br />Optional: \{\} <br /> |
+| `region` _string_ | region is the ID of the region the endpoint belongs to. |  | MaxLength: 255 <br />Optional: \{\} <br /> |
 | `serviceID` _string_ | serviceID is the ID of the Service to which the resource is associated. |  | MaxLength: 1024 <br />Optional: \{\} <br /> |
 
 

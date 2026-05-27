@@ -39,6 +39,12 @@ type EndpointResourceSpec struct {
 	// +required
 	URL string `json:"url"`
 
+	// region is the ID of the region this endpoint belongs to.
+	// +kubebuilder:validation:MinLength:=1
+	// +kubebuilder:validation:MaxLength:=255
+	// +optional
+	Region *string `json:"region,omitempty"`
+
 	// serviceRef is a reference to the ORC Service which this resource is associated with.
 	// +required
 	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="serviceRef is immutable"
@@ -61,6 +67,12 @@ type EndpointFilter struct {
 	// +kubebuilder:validation:MaxLength=1024
 	// +optional
 	URL string `json:"url,omitempty"`
+
+	// region is the ID of the region of the existing endpoint.
+	// +kubebuilder:validation:MinLength:=1
+	// +kubebuilder:validation:MaxLength:=255
+	// +optional
+	Region string `json:"region,omitempty"`
 }
 
 // EndpointResourceStatus represents the observed state of the resource.
@@ -84,6 +96,11 @@ type EndpointResourceStatus struct {
 	// +kubebuilder:validation:MaxLength=1024
 	// +optional
 	URL string `json:"url,omitempty"`
+
+	// region is the ID of the region the endpoint belongs to.
+	// +kubebuilder:validation:MaxLength=255
+	// +optional
+	Region string `json:"region,omitempty"`
 
 	// serviceID is the ID of the Service to which the resource is associated.
 	// +kubebuilder:validation:MaxLength=1024

@@ -89,6 +89,7 @@ func (actuator endpointActuator) ListOSResourcesForAdoption(ctx context.Context,
 	listOpts := endpoints.ListOpts{
 		Availability: gophercloud.Availability(resourceSpec.Interface),
 		ServiceID:    ptr.Deref(service.Status.ID, ""),
+		RegionID:     ptr.Deref(resourceSpec.Region, ""),
 	}
 
 	return actuator.listOsResources(ctx, listOpts, filters), true
@@ -118,6 +119,7 @@ func (actuator endpointActuator) ListOSResourcesForImport(ctx context.Context, o
 	listOpts := endpoints.ListOpts{
 		ServiceID:    ptr.Deref(service.Status.ID, ""),
 		Availability: gophercloud.Availability(filter.Interface),
+		RegionID:     filter.Region,
 	}
 
 	return actuator.listOsResources(ctx, listOpts, resourceFilters), nil
@@ -154,6 +156,7 @@ func (actuator endpointActuator) CreateResource(ctx context.Context, obj orcObje
 		Availability: gophercloud.Availability(resource.Interface),
 		Description:  ptr.Deref(resource.Description, ""),
 		Enabled:      resource.Enabled,
+		Region:       ptr.Deref(resource.Region, ""),
 		ServiceID:    serviceID,
 		URL:          resource.URL,
 	}
@@ -188,6 +191,7 @@ func (actuator endpointActuator) updateResource(ctx context.Context, obj orcObje
 	handleEnabledUpdate(&updateOpts, resource, osResource)
 	handleURLUpdate(&updateOpts, resource, osResource)
 	handleInterfaceUpdate(&updateOpts, resource, osResource)
+	handleRegionUpdate(&updateOpts, resource, osResource)
 
 	needsUpdate, err := needsUpdate(updateOpts)
 	if err != nil {
@@ -243,6 +247,12 @@ func handleEnabledUpdate(updateOpts *endpoints.UpdateOpts, resource *resourceSpe
 	enabled := resource.Enabled
 	if enabled != nil && osResource.Enabled != *enabled {
 		updateOpts.Enabled = enabled
+	}
+}
+
+func handleRegionUpdate(updateOpts *endpoints.UpdateOpts, resource *resourceSpecT, osResource *osResourceT) {
+	if resource.Region != nil && osResource.Region != *resource.Region {
+		updateOpts.Region = *resource.Region
 	}
 }
 

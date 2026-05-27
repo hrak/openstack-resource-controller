@@ -98,6 +98,12 @@ spec:
                         - internal
                         - public
                         type: string
+                      region:
+                        description: region is the ID of the region of the existing
+                          endpoint.
+                        maxLength: 255
+                        minLength: 1
+                        type: string
                       serviceRef:
                         description: serviceRef is a reference to the ORC Service
                           which this resource is associated with.
@@ -175,6 +181,12 @@ spec:
                     - admin
                     - internal
                     - public
+                    type: string
+                  region:
+                    description: region is the ID of the region this endpoint belongs
+                      to.
+                    maxLength: 255
+                    minLength: 1
                     type: string
                   serviceRef:
                     description: serviceRef is a reference to the ORC Service which
@@ -310,6 +322,11 @@ spec:
                   interface:
                     description: interface indicates the visibility of the endpoint.
                     maxLength: 128
+                    type: string
+                  region:
+                    description: region is the ID of the region the endpoint belongs
+                      to.
+                    maxLength: 255
                     type: string
                   serviceID:
                     description: serviceID is the ID of the Service to which the resource

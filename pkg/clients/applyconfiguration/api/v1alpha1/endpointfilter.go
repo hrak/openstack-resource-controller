@@ -28,6 +28,7 @@ type EndpointFilterApplyConfiguration struct {
 	Interface  *string                        `json:"interface,omitempty"`
 	ServiceRef *apiv1alpha1.KubernetesNameRef `json:"serviceRef,omitempty"`
 	URL        *string                        `json:"url,omitempty"`
+	Region     *string                        `json:"region,omitempty"`
 }
 
 // EndpointFilterApplyConfiguration constructs a declarative configuration of the EndpointFilter type for use with
@@ -57,5 +58,13 @@ func (b *EndpointFilterApplyConfiguration) WithServiceRef(value apiv1alpha1.Kube
 // If called multiple times, the URL field is set to the value of the last call.
 func (b *EndpointFilterApplyConfiguration) WithURL(value string) *EndpointFilterApplyConfiguration {
 	b.URL = &value
+	return b
+}
+
+// WithRegion sets the Region field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Region field is set to the value of the last call.
+func (b *EndpointFilterApplyConfiguration) WithRegion(value string) *EndpointFilterApplyConfiguration {
+	b.Region = &value
 	return b
 }

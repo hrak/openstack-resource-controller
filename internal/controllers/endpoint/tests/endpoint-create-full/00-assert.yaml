@@ -8,6 +8,7 @@ status:
     description: "Endpoint description"
     interface: internal
     url: https://example.com
+    region: RegionOne
     enabled: false
   conditions:
   - type: Available

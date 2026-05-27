@@ -11,4 +11,5 @@ spec:
   resource:
     interface: internal
     url: "https://example.com"
+    region: RegionOne
     serviceRef: service-sample

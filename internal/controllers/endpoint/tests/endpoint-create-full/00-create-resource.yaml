@@ -25,4 +25,5 @@ spec:
     serviceRef: endpoint-create-full
     interface: internal
     url: https://example.com
+    region: RegionOne
     enabled: false

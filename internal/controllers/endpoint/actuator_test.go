@@ -82,6 +82,34 @@ func TestHandleInterfaceUpdate(t *testing.T) {
 	}
 }
 
+func TestHandleRegionUpdate(t *testing.T) {
+	testCases := []struct {
+		name          string
+		newValue      *string
+		existingValue string
+		expectChange  bool
+	}{
+		{name: "Identical", newValue: ptr.To("RegionOne"), existingValue: "RegionOne", expectChange: false},
+		{name: "Different", newValue: ptr.To("RegionTwo"), existingValue: "RegionOne", expectChange: true},
+		{name: "No value provided, existing is kept", newValue: nil, existingValue: "RegionOne", expectChange: false},
+	}
+
+	for _, tt := range testCases {
+		t.Run(tt.name, func(t *testing.T) {
+			resourceSpec := &orcv1alpha1.EndpointResourceSpec{Region: tt.newValue}
+			osResource := &osResourceT{Region: tt.existingValue}
+
+			updateOpts := endpoints.UpdateOpts{}
+			handleRegionUpdate(&updateOpts, resourceSpec, osResource)
+
+			got, _ := needsUpdate(updateOpts)
+			if got != tt.expectChange {
+				t.Errorf("Expected change: %v, got: %v", tt.expectChange, got)
+			}
+		})
+	}
+}
+
 func TestHandleURLUpdate(t *testing.T) {
 	testCases := []struct {
 		name          string
